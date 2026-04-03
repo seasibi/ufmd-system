@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import UserManagement from '../UserManagement.jsx';
+import PermitTable from '../PermitTable.jsx';
 
 const MainBody = () => {
   const { user } = useAuth();
@@ -12,27 +13,42 @@ const MainBody = () => {
       : 'Welcome to Forestry Dashboard';
   };
 
-  const adminCards = [
-    { title: 'User Management', description: 'Manage system users and permissions', action: 'Manage Users' },
-  ];
-
-  const forestryCards = [
-    { title: 'Field Data', description: 'Manage forestry field data', action: 'View Data' },
-    { title: 'Reports', description: 'Generate forestry reports', action: 'Generate Report' },
-    { title: 'Maps', description: 'View forestry maps', action: 'View Maps' },
-    { title: 'Tasks', description: 'Manage assigned tasks', action: 'My Tasks' },
-  ];
-
-  const cards = user?.role === 'admin' ? adminCards : forestryCards;
-
-  const handleCardClick = (title) => {
-    if (title === 'User Management') {
-      setCurrentView('user-management');
-    }
-  };
-
   if (currentView === 'user-management') {
-    return <UserManagement />;
+    return (
+      <div className="flex-1 overflow-auto p-6">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">User Management</h2>
+          <p className="text-gray-600 text-lg">Manage system users and permissions</p>
+        </div>
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <UserManagement />
+        </div>
+      </div>
+    );
+  }
+
+  if (currentView === 'permits-ETCP') {
+    return (
+      <div className="flex-1 overflow-auto p-6">
+        <PermitTable permitType="ETCP" />
+      </div>
+    );
+  }
+
+  if (currentView === 'permits-TP') {
+    return (
+      <div className="flex-1 overflow-auto p-6">
+        <PermitTable permitType="TP" />
+      </div>
+    );
+  }
+
+  if (currentView === 'permits-RP') {
+    return (
+      <div className="flex-1 overflow-auto p-6">
+        <PermitTable permitType="RP" />
+      </div>
+    );
   }
 
   return (
@@ -42,29 +58,8 @@ const MainBody = () => {
           {getWelcomeMessage(user?.role)}
         </h2>
         <p className="text-gray-600 text-lg">
-          Hello, {user?.username}! You are logged in as a {user?.role}.
+          Hello, {user?.first_name}! You are logged in as a {user?.role}.
         </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {cards.map((card, index) => (
-          <div 
-            key={index}
-            className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1 transition-transform cursor-pointer"
-            onClick={() => handleCardClick(card.title)}
-          >
-            <h3 className="text-xl font-semibold text-gray-800 mb-3">{card.title}</h3>
-            <p className="text-gray-600 mb-4">{card.description}</p>
-            <button 
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors duration-200"
-              style={{
-                backgroundColor: '#16a34a'
-              }}
-            >
-              {card.action}
-            </button>
-          </div>
-        ))}
       </div>
     </div>
   );

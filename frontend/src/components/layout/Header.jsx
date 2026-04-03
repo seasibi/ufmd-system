@@ -40,7 +40,7 @@ const Header = ({ onLogout }) => {
             <img src={logo} alt="Logo" className="h-15 w-15" /> 
             <div>
               <h1 className="text-2xl font-bold text-white">Registry of Operations & Tree Stewardship (ROOTS) Information System</h1>
-              <text className='text-white'>City Government of Baguio - City Environment and Natural Resources Office - Urban Forestry Management Division</text>
+              <span className='text-white'>City Government of Baguio - City Environment and Natural Resources Office - Urban Forestry Management Division</span>
             </div>
           </div>
           <div className="flex items-center space-x-4">

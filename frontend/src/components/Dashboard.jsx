@@ -1,12 +1,14 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import Header from './layout/Header';
 import Sidebar from './layout/Sidebar';
-import MainBody from './layout/MainBody';
 import Footer from './layout/Footer';
+import MainBody from './layout/MainBody';
+import { useAuth } from '../contexts/AuthContext.jsx';
+import { useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const handleLogout = async () => {
     // The logout logic will be handled by the Header component
@@ -14,7 +16,9 @@ const Dashboard = () => {
   };
 
   const handleSidebarNavigation = (path) => {
-    navigate(path);
+    if (path) {
+      navigate(path);
+    }
   };
 
   return (
@@ -23,9 +27,7 @@ const Dashboard = () => {
       
       <div className="flex flex-1 overflow-hidden">
         <Sidebar className="h-full" onNavigate={handleSidebarNavigation} />
-        <div className="flex-1 overflow-auto p-6">
-          <MainBody />
-        </div>
+        <MainBody />
       </div>
       
       <Footer />
