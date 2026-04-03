@@ -13,13 +13,19 @@ const Dashboard = () => {
     navigate('/login');
   };
 
+  const handleSidebarNavigation = (path) => {
+    navigate(path);
+  };
+
   return (
     <div className="h-screen bg-gray-50 font-montserrat flex flex-col overflow-hidden">
       <Header onLogout={handleLogout} />
       
       <div className="flex flex-1 overflow-hidden">
-        <Sidebar className="h-full" />
-        <MainBody />
+        <Sidebar className="h-full" onNavigate={handleSidebarNavigation} />
+        <div className="flex-1 overflow-auto p-6">
+          <MainBody />
+        </div>
       </div>
       
       <Footer />

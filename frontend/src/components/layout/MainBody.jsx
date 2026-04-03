@@ -36,9 +36,9 @@ const MainBody = () => {
   }
 
   return (
-    <main className="flex-1 p-6 overflow-y-auto">
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">
+    <div className="p-6">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
           {getWelcomeMessage(user?.role)}
         </h2>
         <p className="text-gray-600 text-lg">
@@ -66,7 +66,7 @@ const MainBody = () => {
           </div>
         ))}
       </div>
-    </main>
+    </div>
   );
 };
 
