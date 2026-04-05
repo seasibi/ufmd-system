@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext.jsx';
+import UserManagement from '../../assets/user_management.svg';
+import Permit from '../../assets/permit.svg';
+import Folders from '../../assets/folders.svg';
+import Dashboard from '../../assets/dashboard.svg';
 
 const Sidebar = ({ className = "", onNavigate }) => {
   const { user } = useAuth();
@@ -14,9 +18,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'Dashboard', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-        </svg>
+        <img src={Dashboard} alt="Dashboard" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'Main Dashboard',
       path: '/dashboard'
@@ -24,9 +26,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'User Management', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292A1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-        </svg>
+        <img src={UserManagement} alt="User Management" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'Manage Users',
       path: '/users'
@@ -37,9 +37,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'Dashboard', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-        </svg>
+        <img src={Dashboard} alt="Dashboard" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'Main Dashboard',
       path: '/dashboard'
@@ -90,9 +88,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'Tree Cutting', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4v10m0-4a2 2 0 110 4m-6 0a2 2 0 100 4m0-4v10a2 2 0 110 4m-6 0v6m0 0v-10m0 0h6m-6 0h6" />
-        </svg>
+        <img src={Permit} alt="Tree Cutting" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'ETCP Permits',
       path: '/permits/ETCP'
@@ -100,9 +96,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'Tree Pruning', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.121 14.121L19 19m-7-7l19 19m-7-7L19 19m-7-7L19 19m-7-7L19 19m-7-7L19 19m-7-7L19 19" />
-        </svg>
+        <img src={Permit} alt="Tree Pruning" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'TP Permits',
       path: '/permits/TP'
@@ -110,9 +104,7 @@ const Sidebar = ({ className = "", onNavigate }) => {
     { 
       title: 'Tree Retrieval', 
       icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h10M7 7l-3 3m0 0l3-3m-3 3h10M7 17h10M7 17l-3 3m0 0l3-3m-3 3h10" />
-        </svg>
+        <img src={Permit} alt="Tree Retrieval" className="w-5 h-5 filter grayscale brightness-0" />
       ), 
       action: 'RP Permits',
       path: '/permits/RP'
@@ -121,8 +113,8 @@ const Sidebar = ({ className = "", onNavigate }) => {
 
   // Combine menu items with permits for both roles
   const allMenuItems = user?.role === 'admin' 
-    ? [...adminMenuItems, { title: 'Permits', icon: null, action: 'Permit Management', path: null, isCollapsible: true, items: permitMenuItems }]
-    : [...forestryMenuItems, { title: 'Permits', icon: null, action: 'Permit Management', path: null, isCollapsible: true, items: permitMenuItems }];
+    ? [...adminMenuItems, { title: 'Permits', icon: <img src={Folders} alt="Permits" className="w-5 h-5 filter grayscale brightness-0" />, action: 'Permit Management', path: null, isCollapsible: true, items: permitMenuItems }]
+    : [...forestryMenuItems, { title: 'Permits', icon: <img src={Folders} alt="Permits" className="w-5 h-5 filter grayscale brightness-0" />, action: 'Permit Management', path: null, isCollapsible: true, items: permitMenuItems }];
 
   const [expandedMenus, setExpandedMenus] = useState({});
 

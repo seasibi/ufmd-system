@@ -47,7 +47,7 @@ const Header = ({ onLogout }) => {
             <div className="flex flex-col gap-1">
               <div className='block'>
                 <h4 className="text-white font-semibold text-lg">
-                {user?.first_name} {user?.last_name}
+                {user?.first_name?.toUpperCase()} {user?.last_name?.toUpperCase()}
               </h4>
                 <text 
               className={`text-white px-3 py-1 rounded-full font-medium text-md ${user?.role}`}

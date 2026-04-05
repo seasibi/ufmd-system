@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext.jsx';
 
 const PermitTable = ({ permitType }) => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   
   const [permits, setPermits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [showAddForm, setShowAddForm] = useState(false);
   
   useEffect(() => {
     fetchPermits();
@@ -108,25 +109,23 @@ const PermitTable = ({ permitType }) => {
   
   return (
     <div className="p-6">
-      <div className="bg-white rounded-lg shadow-lg">
         {/* Header */}
-        <div className="border-b border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-gray-800">
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">
               {permitType === 'ETCP' ? 'Tree Cutting Permits' : 
                permitType === 'TP' ? 'Tree Pruning Permits' : 
                permitType === 'RP' ? 'Tree Retrieval Permits' : 'All Permits'}
             </h2>
             
             <button
-              onClick={() => setShowAddForm(true)}
+              onClick={() => navigate(`/permits/${permitType}/new`)}
               className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200"
               style={{ backgroundColor: '#16a34a' }}
             >
               Add Permit
             </button>
           </div>
-        </div>
+
         
         {/* Filters */}
         <div className="px-6 py-4 border-b border-gray-200">
@@ -235,7 +234,7 @@ const PermitTable = ({ permitType }) => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                       <div className="flex space-x-2">
                         <button
-                          onClick={() => {/* Navigate to edit */}}
+                          onClick={() => navigate(`/permits/${permitType}/edit/${permit.permit_id}`)}
                           className="text-green-600 hover:text-green-900 font-medium"
                         >
                           Edit
@@ -254,7 +253,6 @@ const PermitTable = ({ permitType }) => {
             </tbody>
           </table>
         </div>
-      </div>
     </div>
   );
 };

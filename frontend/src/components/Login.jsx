@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import LoginHeader from './LoginHeader.jsx';
 import Footer from './layout/Footer.jsx';
 import styles from './Login.module.css';
+import cepmo from '../assets/cepmo-logo.png';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -57,6 +58,7 @@ const Login = () => {
               <div className={styles['carousel-track']}>
                 <div className={styles['carousel-slide']}>
                   <div className={styles['carousel-content']}>
+                    <img src={cepmo} alt="CEPMO" style={{ maxWidth: '150px', margin: '0 auto', paddingBottom: '20px' }} />
                     <h2 className={styles['carousel-title']}>VISION</h2>
                     <p className={styles['carousel-text']}>
                       A sustainable city with a community enjoying the full benefits of environmental services
@@ -65,6 +67,7 @@ const Login = () => {
                 </div>
                 <div className={styles['carousel-slide']}>
                   <div className={styles['carousel-content']}>
+                    <img src={cepmo} alt="CEPMO" style={{ maxWidth: '150px', margin: '0 auto', paddingBottom: '20px' }} />
                     <h2 className={styles['carousel-title']}>MISSION</h2>
                     <p className={styles['carousel-text']}>
                       Ensure a healthy and well-balanced environment through the effective implementation of responsive and progressive environmental programs

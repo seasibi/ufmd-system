@@ -248,12 +248,12 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
   };
   
   const renderStep1 = () => (
-    <div className="space-y-6">
+    <div className="mt-3">
       <h3 className="text-xl font-semibold text-gray-800 mb-4">Step 1: Data Entry</h3>
       
       {/* Common Fields */}
-      <div className="bg-white rounded-lg p-6 shadow-sm space-y-4">
-        <h4 className="text-lg font-medium text-gray-700 mb-3">Common Information</h4>
+      <div className="bg-white rounded-lg p-6 shadow-sm space-y-4 mb-8">
+        <h4 className="text-lg font-medium text-gray-700 mb-3">Permit Information</h4>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -310,6 +310,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
         <div className="space-y-4">
           <h4 className="text-lg font-medium text-gray-700 mb-3">Applicant Information</h4>
           
+          <h4 className="mb-3 text-sm font-medium text-gray-700 border-b-2 border-gray-300">Applicant's Fullname</h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
@@ -347,6 +348,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             </div>
           </div>
           
+          <h4 className="mb-3 text-sm font-medium text-gray-700 border-b-2 border-gray-300">Applicant's Address</h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">House No *</label>
@@ -484,7 +486,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
         </div>
       )}
       
-      <div className="flex justify-between">
+      <div className="flex justify-between mt-5">
         <button
           type="button"
           onClick={onCancel}
@@ -506,7 +508,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
   );
   
   const renderTreeCuttingFields = () => (
-    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4 mb-8">
       <h4 className="text-lg font-medium text-gray-700 mb-4">Tree Cutting Details</h4>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -517,9 +519,9 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             onChange={(e) => setTreeCuttingData({...treeCuttingData, specific_request: e.target.value})}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            <option value="">Select request type</option>
+            <option selected hidden value="">Select request type</option>
             <option value="ETCP">ETCP</option>
-            <option value="PP">Pruning Permit</option>
+            <option value="PP">PP</option>
             <option value="ETCP_PP">ETCP & PP</option>
             <option value="RET">RET</option>
             <option value="ETCP_RET">ETCP & RET</option>
@@ -533,7 +535,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             onChange={(e) => setTreeCuttingData({...treeCuttingData, condition: e.target.value})}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            <option value="">Select condition</option>
+            <option selected hidden value="">Select condition</option>
             <option value="dead">Dead</option>
             <option value="live">Live</option>
           </select>
@@ -548,7 +550,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             onChange={(e) => setTreeCuttingData({...treeCuttingData, land_status: e.target.value})}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            <option value="">Select land status</option>
+            <option selected hidden value="">Select land status</option>
             <option value="private">Private</option>
             <option value="public">Public</option>
           </select>
@@ -665,7 +667,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
   );
   
   const renderTreePruningFields = () => (
-    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4 mb-8">
       <h4 className="text-lg font-medium text-gray-700 mb-4">Tree Pruning Details</h4>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -676,13 +678,15 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             onChange={(e) => setTreePruningData({...treePruningData, pruning_type: e.target.value})}
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            <option value="">Select pruning type</option>
+            <option hidden selected value="">Select pruning type</option>
             <option value="prune">Prune Only</option>
             <option value="top">Top Only</option>
             <option value="both">Prune & Top</option>
           </select>
         </div>
+        </div>
         
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Tree Count</label>
           <input
@@ -694,10 +698,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             min="1"
           />
         </div>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
+               <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Species Name</label>
           <input
             type="text"
@@ -706,6 +707,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
             placeholder="Enter species name"
           />
+          
         </div>
         
         <div>
@@ -790,7 +792,7 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
   );
   
   const renderTreeRetrievalFields = () => (
-    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4">
+    <div className="bg-white rounded-lg p-6 shadow-sm space-y-4 mb-8">
       <h4 className="text-lg font-medium text-gray-700 mb-4">Tree Retrieval Details</h4>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1050,15 +1052,14 @@ const PermitForm = ({ permitType, permitId = null, onSuccess, onCancel }) => {
   );
   
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <div className="bg-white rounded-lg shadow-lg">
-        <div className="border-b border-gray-200 px-6 py-4">
+    <div className="p-6">
+      <div className="mb-6">
           <h2 className="text-2xl font-bold text-gray-800">
-            {permitId ? 'Edit Permit' : 'New Permit'} - 
-            {permitType === 'ETCP' ? 'Tree Cutting' : 
-             permitType === 'TP' ? 'Tree Pruning' : 'Tree Retrieval'}
+            {permitId ? 'Edit' : 'New'}  
+            {permitType === 'ETCP' ? ' Tree Cutting Permit' : 
+             permitType === 'TP' ? ' Tree Pruning Permit' : ' Tree Retrieval Permit'}
           </h2>
-        </div>
+
         
         <form onSubmit={handleSubmit}>
           {step === 1 && renderStep1()}
