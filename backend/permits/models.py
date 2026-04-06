@@ -1,8 +1,10 @@
 from django.db import models
 from django.contrib.auth import get_user_model
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.db.models import Max
 import uuid
 import os
+from datetime import datetime
 
 User = get_user_model()
 
@@ -14,14 +16,10 @@ class Permit(models.Model):
     """Main permit model for tree operations"""
     
     PERMIT_TYPES = [
-        ('ETCP', 'Tree Cutting Permit'),
+        ('ETCP', 'Emergency Tree Cutting Permit'),
+        ('TCC', 'Tree Cutting Clearance'),
         ('TP', 'Tree Pruning Permit'),
         ('RP', 'Tree Retrieval Permit'),
-    ]
-    
-    CLASSIFICATION_CHOICES = [
-        ('construction', 'Construction'),
-        ('non_construction', 'Non-Construction'),
     ]
     
     LAND_STATUS_CHOICES = [
@@ -50,9 +48,6 @@ class Permit(models.Model):
     barangay = models.CharField(max_length=100)
     city = models.CharField(max_length=100, default='Baguio')
     
-    # Classification
-    classification = models.CharField(max_length=20, choices=CLASSIFICATION_CHOICES, default='non_construction')
-    
     # Technical Fields
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -74,6 +69,39 @@ class Permit(models.Model):
     def full_address(self):
         """Get full address"""
         return f"{self.house_no} {self.street}, {self.barangay}, {self.city}"
+    
+    @classmethod
+    def generate_ufmd_no(cls, permit_type):
+        """Generate auto-incrementing UFMD number per permit type
+        Format: {TYPE}-{YEAR}-{SEQUENCE}
+        Example: ETCP-2026-0001, TCC-2026-0001
+        """
+        current_year = datetime.now().year
+        prefix = f"{permit_type}-{current_year}-"
+        
+        # Get the highest sequence number for this permit type and year
+        last_permit = cls.objects.filter(
+            permit_type=permit_type,
+            ufmd_no__startswith=prefix
+        ).aggregate(max_ufmd=Max('ufmd_no'))
+        
+        if last_permit['max_ufmd']:
+            try:
+                # Extract the sequence number from the last UFMD
+                last_sequence = int(last_permit['max_ufmd'].split('-')[-1])
+                new_sequence = last_sequence + 1
+            except (ValueError, IndexError):
+                new_sequence = 1
+        else:
+            new_sequence = 1
+        
+        return f"{prefix}{new_sequence:04d}"
+    
+    def save(self, *args, **kwargs):
+        """Override save to auto-generate UFMD number if not set"""
+        if not self.ufmd_no:
+            self.ufmd_no = self.generate_ufmd_no(self.permit_type)
+        super().save(*args, **kwargs)
 
 class TreeCuttingPermit(models.Model):
     """Specific fields for Tree Cutting Permits"""

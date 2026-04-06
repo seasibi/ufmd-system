@@ -3,15 +3,16 @@ import Header from './layout/Header';
 import Sidebar from './layout/Sidebar';
 import Footer from './layout/Footer';
 import MainBody from './layout/MainBody';
+import PageTransition from './common/PageTransition';
 import { useAuth } from '../contexts/AuthContext.jsx';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
 
   const handleLogout = async () => {
-    // The logout logic will be handled by the Header component
     navigate('/login');
   };
 
@@ -22,12 +23,18 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="h-screen bg-gray-50 font-montserrat flex flex-col overflow-hidden">
+    <div className="min-h-screen font-montserrat flex flex-col" style={{ backgroundColor: '#F8FAFC' }}>
       <Header onLogout={handleLogout} />
       
       <div className="flex flex-1 overflow-hidden">
-        <Sidebar className="h-full" onNavigate={handleSidebarNavigation} />
-        <MainBody />
+        <Sidebar onNavigate={handleSidebarNavigation} currentPath={location.pathname} />
+        <main className="flex-1 overflow-auto">
+          <PageTransition>
+            <div className="min-h-full">
+              <MainBody />
+            </div>
+          </PageTransition>
+        </main>
       </div>
       
       <Footer />

@@ -9,7 +9,7 @@ const LoginHeader = () => {
           <div className="flex items-center space-x-4">
             <img src={logo} alt="Logo" className="h-15 w-15" /> 
             <div>
-              <h1 className="text-2xl font-bold text-white">Registry of Operations & Tree Stewardship (ROOTS) Information System</h1>
+              <h1 className="text-2xl font-bold text-white">Urban Forestry Management Information System</h1>
               <p className="text-white">City Government of Baguio - City Environment and Natural Resources Office - Urban Forestry Management Division</p>
             </div>
           </div>

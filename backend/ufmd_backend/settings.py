@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'authentication',
     'permits',
+    'common',
+    'utilities',
 ]
 
 MIDDLEWARE = [

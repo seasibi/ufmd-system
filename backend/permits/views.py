@@ -326,8 +326,31 @@ def delete_permit(request, permit_id):
 def permit_types(request):
     """Get available permit types"""
     permit_types = [
-        {'value': 'ETCP', 'label': 'Tree Cutting Permit'},
+        {'value': 'ETCP', 'label': 'Emergency Tree Cutting Permit'},
+        {'value': 'TCC', 'label': 'Tree Cutting Clearance'},
         {'value': 'TP', 'label': 'Tree Pruning Permit'},
         {'value': 'RP', 'label': 'Tree Retrieval Permit'},
     ]
     return Response(permit_types)
+
+@api_view(['GET'])
+@permission_classes([permissions.IsAuthenticated])
+def get_next_ufmd_no(request):
+    """Get the next UFMD number for a given permit type (preview only)"""
+    permit_type = request.query_params.get('type')
+    
+    if not permit_type:
+        return Response(
+            {'error': 'Permit type is required'}, 
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    valid_types = ['ETCP', 'TCC', 'TP', 'RP']
+    if permit_type not in valid_types:
+        return Response(
+            {'error': f'Invalid permit type. Must be one of: {", ".join(valid_types)}'}, 
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    next_ufmd = Permit.generate_ufmd_no(permit_type)
+    return Response({'ufmd_no': next_ufmd, 'permit_type': permit_type})

@@ -5,13 +5,15 @@ import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 import UserManagementPage from './components/UserManagementPage';
 import TreeCuttingPermitsPage from './components/TreeCuttingPermitsPage';
+import TreeCuttingClearancePermitsPage from './components/TreeCuttingClearancePermitsPage';
 import TreePruningPermitsPage from './components/TreePruningPermitsPage';
 import TreeRetrievalPermitsPage from './components/TreeRetrievalPermitsPage';
 import TreeCuttingPermitFormPage from './components/TreeCuttingPermitFormPage';
+import TreeCuttingClearanceFormPage from './components/TreeCuttingClearanceFormPage';
 import TreePruningPermitFormPage from './components/TreePruningPermitFormPage';
 import TreeRetrievalPermitFormPage from './components/TreeRetrievalPermitFormPage';
-import PermitForm from './components/PermitForm';
-import PermitTable from './components/PermitTable';
+import BarangayManagementPage from './components/BarangayManagementPage';
+import UtilityLogsPage from './components/UtilityLogsPage';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
@@ -62,10 +64,26 @@ function App() {
               }
             />
             <Route
+              path="/permits/TCC"
+              element={
+                <ProtectedRoute>
+                  <TreeCuttingClearancePermitsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/permits/ETCP/new"
               element={
                 <ProtectedRoute>
                   <TreeCuttingPermitFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/permits/TCC/new"
+              element={
+                <ProtectedRoute>
+                  <TreeCuttingClearanceFormPage />
                 </ProtectedRoute>
               }
             />
@@ -82,6 +100,22 @@ function App() {
               element={
                 <ProtectedRoute>
                   <TreeRetrievalPermitFormPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/utilities/barangays"
+              element={
+                <ProtectedRoute>
+                  <BarangayManagementPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/utilities/logs"
+              element={
+                <ProtectedRoute>
+                  <UtilityLogsPage />
                 </ProtectedRoute>
               }
             />
